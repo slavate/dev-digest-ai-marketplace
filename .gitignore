@@ -1,2 +1,3 @@
 site/plugins.json
 .DS_Store
+plugins/*/evals/results/

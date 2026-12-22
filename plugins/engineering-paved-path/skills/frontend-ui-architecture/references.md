@@ -1,0 +1,125 @@
+# References
+
+The sources behind the rules, collected in November 2026. Part 1 is general React architecture, part 2 is the Next.js App Router.
+The rule files name the source next to the rule it supports.
+
+## Part 1. React frontend architecture
+
+- Project structure and organization. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/project-structure
+- Server and Client Components. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/server-and-client-components
+- The Server and Client Boundary. Vercel / Next.js. https://nextjs.org/docs/app/guides/server-and-client-boundary
+- How to think about data security in Next.js. Vercel / Next.js. https://nextjs.org/docs/app/guides/data-security
+- Installation. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/installation
+- Thinking in React. React team. https://react.dev/learn/thinking-in-react
+- Your First Component. React team. https://react.dev/learn/your-first-component
+- Keeping Components Pure. React team. https://react.dev/learn/keeping-components-pure
+- Reusing Logic with Custom Hooks. React team. https://react.dev/learn/reusing-logic-with-custom-hooks
+- You Might Not Need an Effect. React team. https://react.dev/learn/you-might-not-need-an-effect
+- Passing Data Deeply with Context. React team. https://react.dev/learn/passing-data-deeply-with-context
+- Responding to Events. React team. https://react.dev/learn/responding-to-events
+- Rules of React. React team. https://react.dev/reference/rules
+- eslint-plugin-react-hooks. React team. https://react.dev/reference/eslint-plugin-react-hooks
+- File Structure (FAQ). Meta / React legacy docs. https://legacy.reactjs.org/docs/faq-structure.html
+- Query Options guide. TanStack. https://tanstack.com/query/latest/docs/framework/react/guides/query-options
+- Redux Style Guide. Redux team. https://redux.js.org/style-guide/
+- Enums handbook. TypeScript team. https://www.typescriptlang.org/docs/handbook/enums.html
+- Basics. Zod. https://zod.dev/basics
+- Composition guide. Radix UI (WorkOS). https://www.radix-ui.com/primitives/docs/guides/composition
+- shadcn/ui: introduction, components.json, manual installation. shadcn. https://ui.shadcn.com/docs · https://ui.shadcn.com/docs/components-json · https://ui.shadcn.com/docs/installation/manual
+- Folder Structure (App Router). create-t3-app. https://create.t3.gg/en/folder-structure-app
+- Project Structure. Alan Alickovic, Bulletproof React. https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md
+- API Layer. Bulletproof React. https://github.com/alan2207/bulletproof-react/blob/master/docs/api-layer.md
+- Project Standards. Bulletproof React. https://github.com/alan2207/bulletproof-react/blob/master/docs/project-standards.md
+- Overview. Feature-Sliced Design. https://feature-sliced.design/docs/get-started/overview
+- Layers reference. Feature-Sliced Design. https://feature-sliced.design/docs/reference/layers
+- Public API. Feature-Sliced Design. https://feature-sliced.design/docs/reference/public-api
+- Usage with Next.js. Feature-Sliced Design. https://feature-sliced.design/docs/guides/tech/with-nextjs
+- Steiger. feature-sliced. https://github.com/feature-sliced/steiger
+- Epic Stack (repo; decisions 019, 031, 046). Kent C. Dodds / epicweb-dev. https://github.com/epicweb-dev/epic-stack
+- Modularizing React Applications with Established UI Patterns. Juntao Qiu, martinfowler.com. https://martinfowler.com/articles/modularizing-react-apps.html
+- Path To A Clean(er) React Architecture (8 parts; parts 4 and 7). Johannes Kettmann, profy.dev. https://profy.dev/article/react-architecture-domain-logic · https://dev.to/jkettmann/path-to-a-cleaner-react-architecture-domain-entities-dtos-3ja0
+- Clean Architecture on Frontend. Alex Bespoyasov. https://bespoyasov.me/blog/clean-architecture-on-frontend/
+- React Folder Structure Best Practices [2026]. Robin Wieruch. https://www.robinwieruch.de/react-folder-structure/
+- Delightful React File/Directory Structure. Josh W. Comeau. https://www.joshwcomeau.com/react/file-structure/
+- Making Sense of React Server Components. Josh W. Comeau. https://www.joshwcomeau.com/react/server-components/
+- Please Stop Using Barrel Files. Dominik Dorfmeister (TkDodo). https://tkdodo.eu/blog/please-stop-using-barrel-files
+- Component Composition is great btw. TkDodo. https://tkdodo.eu/blog/component-composition-is-great-btw
+- Creating Query Abstractions. TkDodo. https://tkdodo.eu/blog/creating-query-abstractions
+- Practical React Query. TkDodo. https://tkdodo.eu/blog/practical-react-query
+- Effective React Query Keys. TkDodo. https://tkdodo.eu/blog/effective-react-query-keys
+- Type-safe React Query. TkDodo. https://tkdodo.eu/blog/type-safe-react-query
+- Working with Zustand. TkDodo. https://tkdodo.eu/blog/working-with-zustand
+- Colocation. Kent C. Dodds. https://kentcdodds.com/blog/colocation
+- When to break up a component into multiple components. Kent C. Dodds. https://kentcdodds.com/blog/when-to-break-up-a-component-into-multiple-components
+- AHA Programming. Kent C. Dodds. https://kentcdodds.com/blog/aha-programming
+- Prop Drilling. Kent C. Dodds. https://kentcdodds.com/blog/prop-drilling
+- Inversion of Control. Kent C. Dodds. https://kentcdodds.com/blog/inversion-of-control
+- Compound Components with React Hooks. Kent C. Dodds. https://kentcdodds.com/blog/compound-components-with-react-hooks
+- Soul-crushing components. Kent C. Dodds / EpicReact. https://www.epicreact.dev/soul-crushing-components
+- Presentational and Container Components (2019 update). Dan Abramov. https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0
+- Goodbye, Clean Code. Dan Abramov. https://overreacted.io/goodbye-clean-code/
+- The WET Codebase. Dan Abramov. https://overreacted.io/the-wet-codebase/
+- Before You memo(). Dan Abramov. https://overreacted.io/before-you-memo/
+- Scalable file structure for React. Author unknown (cites a tweet by Dan Abramov). https://react-file-structure.surge.sh/
+- Parse, don't validate. Alexis King. https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/
+- Why I Don't Like Enums. Matt Pocock, Total TypeScript. https://www.totaltypescript.com/why-i-dont-like-typescript-enums
+- Speeding up the JavaScript ecosystem — The barrel file debacle. Marvin Hagemeister. https://marvinh.dev/blog/speeding-up-javascript-ecosystem-part-7/
+- How we optimized package imports in Next.js. Shu Ding, Vercel. https://vercel.com/blog/how-we-optimized-package-imports-in-next-js
+- How We Achieved 75% Faster Builds by Removing Barrel Files. Tim Sebastian, Atlassian. https://www.atlassian.com/blog/atlassian-engineering/faster-builds-when-removing-barrel-files
+- Google TypeScript Style Guide. Google. https://google.github.io/styleguide/tsguide.html
+- JavaScript style guide (frontend). GitLab. https://docs.gitlab.com/development/fe_guide/style/javascript/
+- ADR003: Avoid Default Exports. Backstage (Spotify). https://backstage.io/docs/architecture-decisions/adrs-adr003
+- Airbnb React/JSX Style Guide. Airbnb. https://github.com/airbnb/javascript/tree/master/react
+- composition-patterns (agent skill). Vercel (vercel-labs/agent-skills). https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/composition-patterns/SKILL.md
+- react-best-practices (agent skill) + bundle-barrel-imports. Vercel, by Shu Ding. https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices
+- eslint-plugin-boundaries. javierbrea. https://github.com/javierbrea/eslint-plugin-boundaries
+- dependency-cruiser. sverweij. https://github.com/sverweij/dependency-cruiser
+- Enforce Module Boundaries. Nx. https://nx.dev/docs/features/enforce-module-boundaries
+- eslint-plugin-barrel-files. Pascal Schilp (thepassle). https://github.com/thepassle/eslint-plugin-barrel-files
+- max-lines-per-function. ESLint. https://eslint.org/docs/latest/rules/max-lines-per-function
+- react/no-multi-comp. jsx-eslint. https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-multi-comp.md
+
+## Part 2. Next.js App Router
+
+- Layouts and Pages. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/layouts-and-pages
+- layout.js (API reference). Vercel / Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/layout
+- template.js. Vercel / Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/template
+- Route Groups. Vercel / Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/route-groups
+- Error Handling. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/error-handling
+- Parallel Routes. Vercel / Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes
+- Intercepting Routes. Vercel / Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes
+- Proxy (Getting Started). Vercel / Next.js. https://nextjs.org/docs/app/getting-started/proxy
+- proxy.js (API reference). Vercel / Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/proxy
+- How to use Next.js as a backend for your frontend. Vercel / Next.js. https://nextjs.org/docs/app/guides/backend-for-frontend
+- How to upgrade to version 16. Vercel / Next.js. https://nextjs.org/docs/app/guides/upgrading/version-16
+- Fetching Data. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/fetching-data
+- Mutating Data. Vercel / Next.js. https://nextjs.org/docs/app/getting-started/mutating-data
+- Server Actions and Mutations. Vercel / Next.js. https://nextjs.org/docs/app/guides/server-actions
+- Client-side data fetching. Vercel / Next.js. https://nextjs.org/docs/app/guides/client-side-data-fetching
+- Client-side data fetching with TanStack Query. Vercel / Next.js. https://nextjs.org/docs/app/guides/client-side-data-fetching/tanstack-query
+- How to build SPAs with Next.js. Vercel / Next.js. https://nextjs.org/docs/app/guides/single-page-applications
+- How to set up Vitest with Next.js. Vercel / Next.js. https://nextjs.org/docs/app/guides/testing/vitest
+- Next.js 16. Jimmy Lai, Josh Story, Sebastian Markbåge, Tim Neutkens (Vercel). https://nextjs.org/blog/next-16
+- 'use client' (reference). React team. https://react.dev/reference/rsc/use-client
+- Advanced Server Rendering. TanStack (TkDodo and others). https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr
+- Routing setup. next-intl (Jan Amann). https://next-intl.dev/docs/routing/setup
+- Routing configuration. next-intl. https://next-intl.dev/docs/routing/configuration
+- Getting started: App Router. next-intl. https://next-intl.dev/docs/getting-started/app-router
+- Server & Client Components. next-intl. https://next-intl.dev/docs/environments/server-client-components
+- next-intl 4.0. Jan Amann. https://next-intl.dev/blog/next-intl-4-0
+- Next.js client. Hey API. https://heyapi.dev/openapi-ts/clients/next-js
+- TanStack Query integration. next-safe-action. https://next-safe-action.dev/docs/integrations/tanstack-query
+- Next.js 16 App Router Project Structure: The Definitive Guide. Giancarlo Buomprisco, Makerkit. https://makerkit.dev/blog/tutorials/nextjs-app-router-project-structure
+- vercel/commerce, `app/`. Vercel. https://github.com/vercel/commerce/tree/main/app
+- Bulletproof React, `apps/nextjs-app/src/app`. Alan Alickovic. https://github.com/alan2207/bulletproof-react/tree/master/apps/nextjs-app/src/app
+- dub, `apps/web/app`. Dub (dubinc). https://github.com/dubinc/dub/tree/main/apps/web/app
+- nextgram. Next.js team. https://github.com/nextjs/nextgram
+- next-spa-patterns. Next.js team. https://github.com/nextjs/next-spa-patterns
+- Common mistakes with the Next.js App Router and how to fix them. Lee Robinson, Vercel. https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them
+- The Two Reacts. Dan Abramov. https://overreacted.io/the-two-reacts/
+- Impossible Components. Dan Abramov. https://overreacted.io/impossible-components/
+- What Does "use client" Do?. Dan Abramov. https://overreacted.io/what-does-use-client-do/
+- Why Does RSC Integrate with a Bundler?. Dan Abramov. https://overreacted.io/why-does-rsc-integrate-with-a-bundler/
+- You Might Not Need React Query. Dominik Dorfmeister (TkDodo). https://tkdodo.eu/blog/you-might-not-need-react-query
+- Next.js: Server Actions for data fetching. Robin Wieruch. https://www.robinwieruch.de/next-server-actions-fetch-data/
+- Using Next.js Server Actions to Call External APIs. Juan Cruz Martinez, Auth0. https://auth0.com/blog/using-nextjs-server-actions-to-call-external-apis/

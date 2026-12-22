@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: planner-refuses-draft-spec
+context:
+  scaffold_script: scaffold.sh
+# A plugin does not load without its dependencies, so they are listed too.
+plugins:
+  - ../..
+  - ../../../engineering-paved-path
+  - ../../../research-tools
+  - ../../../architecture-review
