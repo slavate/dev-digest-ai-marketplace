@@ -1,0 +1,12 @@
+{
+  "name": "architecture-review",
+  "version": "0.1.0",
+  "description": "Reviewing system design and architecture decisions",
+  "author": {
+    "name": "slavate",
+    "url": "https://github.com/slavate"
+  },
+  "homepage": "https://github.com/slavate/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/slavate/dev-digest-ai-marketplace",
+  "license": "MIT"
+}
