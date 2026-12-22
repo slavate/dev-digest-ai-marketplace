@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest",
+  "description": "Claude Code plugins for engineering, research, architecture review and spec-driven development",
+  "owner": {
+    "name": "slavate",
+    "url": "https://github.com/slavate"
+  },
+  "plugins": [
+    { "name": "engineering-paved-path", "source": "./plugins/engineering-paved-path", "category": "engineering" },
+    { "name": "research-tools", "source": "./plugins/research-tools", "category": "research" },
+    { "name": "architecture-review", "source": "./plugins/architecture-review", "category": "architecture" },
+    { "name": "sdd-engineering", "source": "./plugins/sdd-engineering", "category": "engineering" }
+  ]
+}

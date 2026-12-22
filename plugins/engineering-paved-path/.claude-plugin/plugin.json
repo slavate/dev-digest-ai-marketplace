@@ -1,0 +1,12 @@
+{
+  "name": "engineering-paved-path",
+  "version": "0.1.0",
+  "description": "Recommended defaults and conventions for everyday engineering work",
+  "author": {
+    "name": "slavate",
+    "url": "https://github.com/slavate"
+  },
+  "homepage": "https://github.com/slavate/dev-digest-ai-marketplace/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/slavate/dev-digest-ai-marketplace",
+  "license": "MIT"
+}

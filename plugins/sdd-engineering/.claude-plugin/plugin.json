@@ -1,0 +1,12 @@
+{
+  "name": "sdd-engineering",
+  "version": "0.1.0",
+  "description": "Spec-driven development, from specification to plan to implementation",
+  "author": {
+    "name": "slavate",
+    "url": "https://github.com/slavate"
+  },
+  "homepage": "https://github.com/slavate/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
+  "repository": "https://github.com/slavate/dev-digest-ai-marketplace",
+  "license": "MIT"
+}

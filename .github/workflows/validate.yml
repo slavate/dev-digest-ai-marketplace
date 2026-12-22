@@ -1,0 +1,51 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version check compares with an earlier commit
+          persist-credentials: false
+
+      - name: Test the index script
+        run: node --test scripts/build-index.test.mjs
+
+      - name: Check folders and names
+        run: node scripts/build-index.mjs
+
+      - name: Check that changed plugins have a new version
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # The first push and a force push have no earlier commit to compare with.
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || exit 0
+          failed=0
+          for dir in $(git diff --name-only "$BASE...HEAD" -- plugins/ | cut -d/ -f1,2 | sort -u); do
+            manifest="$dir/.claude-plugin/plugin.json"
+            [ -f "$manifest" ] || continue
+            old=$(git show "$BASE:$manifest" 2>/dev/null | jq -r .version)
+            if [ "$old" = "$(jq -r .version "$manifest")" ]; then
+              echo "::error file=$manifest::$dir changed, but its version is still $old"
+              failed=1
+            fi
+          done
+          exit $failed
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate the marketplace and every plugin
+        run: |
+          claude plugin validate --strict .
+          for dir in plugins/*/; do claude plugin validate --strict "$dir"; done

@@ -1,0 +1,12 @@
+{
+  "name": "research-tools",
+  "version": "0.1.0",
+  "description": "Researching technical topics and summarising findings with sources",
+  "author": {
+    "name": "slavate",
+    "url": "https://github.com/slavate"
+  },
+  "homepage": "https://github.com/slavate/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/slavate/dev-digest-ai-marketplace",
+  "license": "MIT"
+}
