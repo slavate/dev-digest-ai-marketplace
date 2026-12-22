@@ -23,6 +23,10 @@ plugins/<name>/
 └── README.md
 ```
 
+The [site](SITE-SPEC.md) shows skills, agents, commands, hooks and MCP servers from these folders. It cannot show other components, or components declared in `plugin.json`, so CI fails on them. To use one, add it to `scripts/build-index.mjs` in the same pull request. CI also fails if a skill, agent or command has no `description`.
+
+Users find components by the words in their names and descriptions, so use the words they would type. Add `keywords` to `plugin.json` for the topic filter.
+
 Add only the folders you need. Keep `description` and `version` in `plugin.json`, not in `marketplace.json`.
 
 ## Paths

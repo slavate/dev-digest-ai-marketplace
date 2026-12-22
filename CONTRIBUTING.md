@@ -15,14 +15,26 @@
 
 ## Run the checks
 
-You need Node.js 22 or later and Claude Code.
+You need Node.js 22.12 or later and Claude Code.
 
 ```shell
-node --test scripts/build-index.test.mjs
+node --test scripts/*.test.mjs
 node scripts/build-index.mjs
 claude plugin validate --strict .
 claude plugin validate --strict plugins/<name>
 ```
+
+## Change the site
+
+The site is a React app in `site/`. What it does is in the [site specification](docs/SITE-SPEC.md).
+
+```shell
+cd site
+npm ci
+npm run dev
+```
+
+`npm run dev` prints the address and shows changes to the site at once. After a change in `plugins/`, run `npm run index` in another terminal and reload the page. Before a pull request, check that `npm run build` works.
 
 ## Try it in Claude Code
 

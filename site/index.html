@@ -3,45 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the Claude Code plugins, skills and agents of the dev-digest marketplace.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 0l5 5-5 5-5-5z' fill='%234a8df0'/></svg>">
   <title>dev-digest: Claude Code plugins</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 45rem; margin: 0 auto; padding: 2rem 1rem; }
-    ul { list-style: none; padding: 0; }
-    li { border-top: 1px solid GrayText; padding: 1rem 0; }
-    h2, h3, p { margin: 0 0 .5rem; }
-    pre { overflow-x: auto; margin: 0; padding: .75rem; border: 1px solid GrayText; border-radius: .25rem; }
-  </style>
+  <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
-  <main>
-    <h1>dev-digest</h1>
-    <p>Plugins for Claude Code. Add the marketplace once, then install the plugins you need.</p>
-    <pre><code>claude plugin marketplace add slavate/dev-digest-ai-marketplace</code></pre>
-    <h2 style="margin-top: 2rem">Plugins</h2>
-    <ul id="plugins"></ul>
-    <p id="status" role="status">Loading plugins…</p>
-    <p><a href="https://github.com/slavate/dev-digest-ai-marketplace">Source on GitHub</a></p>
-  </main>
-  <script type="module">
-    const status = document.getElementById('status');
-    const element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
-    try {
-      const response = await fetch('plugins.json');
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const { marketplace, plugins } = await response.json();
-      for (const { name, version, category, description } of plugins) {
-        const command = document.createElement('pre');
-        command.append(element('code', `claude plugin install ${name}@${marketplace}`));
-        const item = document.createElement('li');
-        item.append(element('h3', name), element('p', description), element('p', `${category} · v${version}`), command);
-        document.getElementById('plugins').append(item);
-      }
-      status.textContent = '';
-    } catch (error) {
-      console.error(error);
-      status.textContent = 'Could not load the plugin list. See the repository on GitHub.';
-    }
-  </script>
+  <div id="root">
+    <!-- Shown until the catalog loads, and when it cannot load. React replaces it. -->
+    <header>
+      <span class="brand"><span class="logo" aria-hidden="true">◆</span> dev-digest</span>
+      <a href="https://github.com/slavate/dev-digest-ai-marketplace">GitHub ↗</a>
+    </header>
+    <main>
+      <div class="hero">
+        <h1>Plugins for Claude Code</h1>
+        <p class="dim">Add the marketplace once, then install the plugins you need.</p>
+        <div class="terminal">claude plugin marketplace add slavate/dev-digest-ai-marketplace</div>
+        <p id="loading" style="margin-top: 26px">Loading the catalog…</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

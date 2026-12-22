@@ -1,16 +1,26 @@
 # Site specification
 
-A single static page where a user describes what they need, finds the matching plugin, skill or agent, sees what it does to their machine, and copies the install command.
-
-Status: version 1 is specified here and not built yet. Until it is, the page shows only a list of plugins.
+A static site where a user describes what they need, finds the matching plugin, skill or agent, sees what it does to their machine, and copies the install command.
 
 ## How it works
 
-1. `scripts/build-index.mjs` reads the marketplace, every file in the plugins, the cost baseline and the git history, and writes `site/plugins.json`. The file is generated, so it is not committed.
-2. `site/index.html` loads `plugins.json` once. Search and filters then run in the browser, using `site/search.js`.
-3. `.github/workflows/pages.yml` does this on every push to `main` and publishes `site/` to GitHub Pages.
+1. `scripts/build-index.mjs` reads the marketplace, every file in the plugins, the cost baseline and the git history, and writes `site/public/plugins.json`. The file is generated, so it is not committed.
+2. The site is a React app, built with Vite into static files in `site/dist/`. The folder is not committed.
+3. In the browser, the app loads `plugins.json` once. Search and filters then need no server.
+4. `.github/workflows/pages.yml` runs steps 1 and 2 on every push to `main` and publishes `site/dist/` to GitHub Pages.
 
-GitHub Pages has no backend. The site therefore stores nothing, has no accounts and does not know what users search for.
+GitHub Pages has no backend. The site therefore has no accounts and does not know what users search for. It keeps only the choice of light or dark mode, in the browser.
+
+### Code
+
+| File in `site/` | Content |
+| --- | --- |
+| `index.html` | The page that is shown until the catalog loads, and when it cannot load |
+| `src/main.jsx` | Loads the catalog and starts React |
+| `src/App.jsx` | Header, address, and which screen to show |
+| `src/screens.jsx`, `src/parts.jsx` | The screens and the components they share |
+| `src/catalog.js`, `src/search.js` | Data, filters, matching and ranking. No React and no access to the page, so that Node can test them |
+| `src/theme.js`, `src/styles.css` | Light and dark mode, and all styles |
 
 ## The index
 
@@ -30,7 +40,7 @@ GitHub Pages has no backend. The site therefore stores nothing, has no accounts 
 
 ### Text
 
-Every text file in a plugin folder is indexed. It belongs to the component whose file or folder it is in, so a match in `skills/x/references/a.md` finds skill `x`. All other files, such as `README.md` and `scripts/`, belong to the plugin card. Binary files are skipped. A symlink is followed only if its target is inside this repository.
+Every text file in a plugin folder is indexed. It belongs to the component whose file or folder it is in, so a match in `skills/x/references/a.md` finds skill `x`. All other files, such as `README.md` and `scripts/`, belong to the plugin card. Binary files are skipped.
 
 `docs/`, `CONTRIBUTING.md` and the other files outside `plugins/` are not indexed. They are for plugin authors.
 
@@ -39,9 +49,11 @@ Every text file in a plugin folder is indexed. It belongs to the component whose
 - one of the current checks fails (missing folder, different name, unlisted plugin);
 - a skill, agent or command has no `description`, or the script cannot read it. The script reads one-line, quoted and block (`>`, `|`) values;
 - a plugin has no row in `docs/COST-BASELINE.md`;
-- a plugin has a component that the site cannot show. These are a component key such as `hooks` or `mcpServers` in `plugin.json` or `marketplace.json`, a `SKILL.md` in the plugin root, `.lsp.json`, `bin/`, `monitors/`, `workflows/`, `output-styles/` and `themes/`.
+- a plugin depends on a plugin from another marketplace;
+- a symlink in a plugin leads out of this repository, or to nothing;
+- a plugin has a component that the site cannot show. These are a component key such as `hooks` or `mcpServers` in `plugin.json` or `marketplace.json`, a `SKILL.md` in the plugin root, `.lsp.json`, `bin/`, `monitors/`, `workflows/`, `output-styles/`, `themes/` and `modules` in `hooks.json`.
 
-The last rule keeps the safety line on the cards honest. When a plugin first needs such a component, add it to the site in the same pull request.
+These rules keep the safety line on the cards honest. When a plugin first needs such a component, add it to the site in the same pull request.
 
 ## Features
 
@@ -49,45 +61,48 @@ The last rule keeps the safety line on the cards honest. When a plugin first nee
 
 - Results update while the user types. Case and punctuation do not matter.
 - Common words are ignored: "I need a skill for reviewing architecture" searches for `reviewing` and `architecture`. If a query has only common words, they are searched as typed.
-- A query word matches a word that starts with it: `arch` finds `architecture`. A word of four or more letters in the text also matches a longer query word that starts with it: `reviewing` finds `review`.
-- A card is a result if at least one query word matches. Cards that match more of the query words come first. Among equals, a match in the name counts more than one in the description, and the description more than the other text. Remaining ties are in alphabetical order.
+- A query word matches a word that starts with it: `arch` finds `architecture`. The endings `-ing`, `-ed`, `-es` and `-s` of a query word are ignored, so `reviewing` finds `reviews`. A word of four or more letters in the text also matches a longer query word that starts with it: `formatter` finds `format`.
+- A card is a result if at least one query word matches. Cards that match more of the query words come first. Among equals, a match in the name counts more than one in the description, and the description and topics more than the other text. Remaining ties are in alphabetical order.
 - With no query, all cards are shown, plugins first.
 - The content and the search are in English only.
 
-### Filters and links
+### Screens
 
-- Two filters: type and category. A component has the category of its plugin.
-- The query and filters are kept in the URL (`?q=…&type=…&category=…`), so a search can be shared. Typing does not add steps to the browser history.
-- The title of each card is a link to it (`#<plugin>/<type>/<name>`). Opening such a link shows all cards, scrolls to that card and expands it.
+| Screen | Address | Content |
+| --- | --- | --- |
+| Home | `./` | Search field, topics, number of components of each type, the five latest releases |
+| Results | `?q=…&type=…&tag=…&author=…&sort=…` | Filters, sorting and cards |
+| Plugin | `#<plugin>` | Install command, safety line, token cost, components, dependencies, files, releases |
+| Component | `#<plugin>/<type>/<id>` | Install command, safety line, tools, files. For hooks, exactly what each one runs |
+| What's new | `#/whats-new` | All releases |
+| Getting started | `#/getting-started` | How to add the marketplace, install and update |
+
+- Every search and page can be shared by its address. A page opened from the results keeps the search in its address, so **Back to results** and the browser's Back button both work.
+- Typing does not add steps to the browser history.
+- `Ctrl K` or `⌘K` opens a dialog that jumps to a plugin or component.
+
+### Filters
+
+- Type, topic and author. The topics of a plugin are its `category` in `marketplace.json` and its `keywords` in `plugin.json`. A component has the topics and author of its plugin.
+- Several values of one filter mean "any of them". Different filters must all match.
+- The author filter is hidden while all plugins have the same author. On a phone the filters start folded.
 
 ### Card
 
-Always visible:
+- Type, name, how to call it, description, and the plugin it belongs to, with the plugin's version.
+- For a match outside the name and description, a short piece of the matching text with the file name.
+- The safety line: "Has 2 hooks and 1 MCP server" or "No hooks or MCP servers". It is on every card, because installing one skill installs its whole plugin and the plugins it depends on, and it counts all of them. A skill with `hooks` in its frontmatter counts as one hook.
+- **Copy install** copies the install command of the plugin. If the browser does not allow it, the command is shown.
 
-- type, name, description, and the plugin it belongs to, with the plugin's version;
-- for a match outside the name and description, a short piece of the matching text with the file name;
-- the safety line of the plugin: "Runs on your machine: 2 hooks, 1 MCP server" or "No hooks or MCP servers". It is on every card, because installing one skill installs its whole plugin. A skill with `hooks` in its frontmatter counts as one hook;
-- the install command of the plugin, with a **Copy** button.
-
-A plugin card also shows its token cost from the cost baseline: "Adds about 120 tokens to every session (measured at v0.2.0)".
-
-### Preview before install
-
-Each card expands to show:
-
-- **Skill, agent, command**: the full text of its files, as plain text.
-- **Hooks**: for each hook, the event, the matcher and exactly what it runs.
-- **MCP server**: its configuration, with the command or URL.
-- **Plugin**: links to the cards of its components, and the full text of its other files.
-
-Each file has a link to it on GitHub.
+The token cost also includes the dependencies. Files are shown as plain text, each with a link to it on GitHub.
 
 ### What's new
 
-The five latest releases of all plugins, newest first: date, plugin, version and what changed. The section is hidden while a query or filter is active.
+Releases of all plugins, newest first: date, plugin, version and what changed.
 
 - A release is a commit on `main` that changes `version` in a `plugin.json`. The first one is shown as "New plugin".
 - The text is the first line of the commit message. For a GitHub merge commit it is the pull request title, which GitHub puts in the body.
+- The page links to GitHub's feed of all commits, for those who use a feed reader.
 - If there is no full git history, the section is left out and the build prints a warning. It does not fail.
 
 ### Suggest a skill
@@ -96,33 +111,25 @@ A link, "Not what you need? Suggest a skill", is below the results, and is the m
 
 ## Requirements
 
-- No framework, dependency, bundler or external requests.
-- Text from the repository and the URL is inserted as text, never as HTML.
+- React and Vite. Add another package only when the code it replaces is larger than a few lines: every package runs in CI and has to be kept up to date. The app has no router or state library, because the address and `useState` are enough.
+- No requests to other sites.
+- Text from the repository and the URL is rendered as text. `dangerouslySetInnerHTML` is not used.
+- CI installs the exact versions from `package-lock.json`, without install scripts, in a job that cannot publish the site.
+- Works in Chrome 123, Firefox 120, Safari 17.5 and later.
 - Works on a phone, with a keyboard and a screen reader, and in light and dark mode. The number of results is announced, and focus stays in the search field while the user types.
 - Shows a message if the index does not load. The command that adds the marketplace and the link to the repository work without it.
-- Stays small: users clone the whole repository when they add the marketplace. If `plugins.json` grows over 1 MB compressed, move the full texts to a second file that loads after the page.
+- Stays small: users clone the whole repository when they add the marketplace, so `node_modules/` and `dist/` are never committed. If `plugins.json` grows over 1 MB compressed, move the full texts to a second file that loads after the page.
 
-## Changes in the repository
+## Design
 
-| File | Change |
-| --- | --- |
-| `scripts/build-index.mjs` and its test | Components, texts, cost, releases and the new checks |
-| `site/search.js` | New: matching and ranking, with no access to the page, so that Node can test it |
-| `scripts/search.test.mjs` | New: tests on made-up components, because the plugins are still empty |
-| `site/index.html` | The features above |
-| `.github/workflows/pages.yml` | `fetch-depth: 0`, for "What's new" |
-| `.github/workflows/validate.yml`, `CONTRIBUTING.md` | Run `node --test scripts/*.test.mjs` |
-| `docs/RELEASES.md` | The pull request title is shown to users, so write it for them |
-| `docs/PLUGIN-GUIDELINES.md` | The components that the site does not support yet |
-
-Before the first deployment, the repository owner sets **Settings → Pages → Source** to **GitHub Actions**.
+Dark and light mode follow the system until the user switches with the button in the header. The design uses IBM Plex if it is installed, and system fonts otherwise, because web fonts would be an external request.
 
 ## Done when
 
 1. In a test marketplace with every card type, each component has a card with the right name, install command and safety line.
 2. "I need a skill for reviewing architecture" puts a skill with both words in its description above one that has them only in its text.
 3. A word that is only in `references/` finds the skill and shows the piece of text.
-4. Opening a copied search URL or card link shows the same search or card.
+4. Opening a copied search or page address shows the same search or page.
 5. A query with no results offers an issue with that query in the title, also when it contains `&`, `#` or quotes.
 6. `<img src=x onerror=…>` in a description, a file or `?q=` is shown as text.
 7. Each case in "The build fails when" has a test, and the message names the plugin and the file.
@@ -142,6 +149,7 @@ Before the first deployment, the repository owner sets **Settings → Pages → 
 ## Preview
 
 ```shell
-node scripts/build-index.mjs
-python3 -m http.server --directory site
+cd site
+npm ci
+npm run dev
 ```

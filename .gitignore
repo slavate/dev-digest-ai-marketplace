@@ -1,2 +1,4 @@
-site/plugins.json
+site/public/plugins.json
+site/dist/
+node_modules/
 .DS_Store
