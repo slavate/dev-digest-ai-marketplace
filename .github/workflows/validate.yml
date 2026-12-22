@@ -18,11 +18,21 @@ jobs:
           fetch-depth: 0 # the version check compares with an earlier commit
           persist-credentials: false
 
-      - name: Test the index script
-        run: node --test scripts/build-index.test.mjs
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Test the scripts and the search
+        run: node --test scripts/*.test.mjs
 
       - name: Check folders and names
         run: node scripts/build-index.mjs
+
+      - name: Build the site
+        working-directory: site
+        run: |
+          npm ci --ignore-scripts
+          npm run build
 
       - name: Check that changed plugins have a new version
         env:

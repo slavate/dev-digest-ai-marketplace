@@ -4,6 +4,8 @@ Each plugin has its own version in `plugins/<name>/.claude-plugin/plugin.json`. 
 
 Claude Code installs an update only when the version changes. CI fails if files in a plugin changed and its version did not.
 
+The site shows the title of the pull request that raises a version under "What's new", so write it for users.
+
 ## Choose the version
 
 | Change | Raise |
