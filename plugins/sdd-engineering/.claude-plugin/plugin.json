@@ -1,12 +1,31 @@
 {
   "name": "sdd-engineering",
-  "version": "0.1.0",
-  "description": "Spec-driven development, from specification to plan to implementation",
+  "version": "1.0.0",
+  "description": "Spec-driven development: agents that write the spec, plan it, implement it and verify the result, and skills that run and review the process",
   "author": {
     "name": "slavate",
     "url": "https://github.com/slavate"
   },
   "homepage": "https://github.com/slavate/dev-digest-ai-marketplace/tree/main/plugins/sdd-engineering",
   "repository": "https://github.com/slavate/dev-digest-ai-marketplace",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "planning",
+    "workflow"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
 }

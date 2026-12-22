@@ -1,12 +1,16 @@
 {
   "name": "research-tools",
-  "version": "0.1.0",
-  "description": "Researching technical topics and summarising findings with sources",
+  "version": "1.0.0",
+  "description": "A read-only researcher agent that answers one concrete question about the code or the web, with evidence",
   "author": {
     "name": "slavate",
     "url": "https://github.com/slavate"
   },
   "homepage": "https://github.com/slavate/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
   "repository": "https://github.com/slavate/dev-digest-ai-marketplace",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "codebase"
+  ]
 }

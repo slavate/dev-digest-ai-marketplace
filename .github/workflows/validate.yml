@@ -42,6 +42,9 @@ jobs:
           done
           exit $failed
 
+      - name: Test the scripts of the plugins
+        run: node --test plugins/*/skills/*/scripts/*.test.mjs
+
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
 

@@ -20,6 +20,7 @@ plugins/<name>/
 ├── agents/
 ├── hooks/hooks.json
 ├── .mcp.json
+├── CHANGELOG.md
 └── README.md
 ```
 
@@ -30,6 +31,14 @@ Add only the folders you need. Keep `description` and `version` in `plugin.json`
 - Claude Code copies the plugin folder to a cache, so a path such as `../shared` does not work after install. To share a file between plugins, use a symlink to a target inside this repository.
 - In hooks and MCP configuration, start paths with `${CLAUDE_PLUGIN_ROOT}`. Write data that must survive an update to `${CLAUDE_PLUGIN_DATA}`.
 - Do not use Git LFS. Users would get pointer files.
+
+## Reuse
+
+- A skill that two plugins need lives in `engineering-paved-path`. The other plugins declare it in `dependencies` with a version range.
+- Refer to a skill or agent of another plugin by its full name: `engineering-paved-path:security`.
+- Plugins are public and work in any project. Do not name a project, its folders or its scripts. An agent gets them from its prompt or from the `## Project profile` section of the user's `AGENTS.md` or `CLAUDE.md`.
+- In a skill, start the path of a script with `${CLAUDE_SKILL_DIR}`.
+- Claude Code ignores `permissionMode`, `hooks` and `mcpServers` in the agents of a plugin.
 
 ## Skills
 

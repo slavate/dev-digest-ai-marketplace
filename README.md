@@ -13,12 +13,22 @@ claude plugin install <plugin>@dev-digest
 
 | Plugin | What it is for |
 | --- | --- |
-| [engineering-paved-path](plugins/engineering-paved-path/) | Recommended defaults and conventions for everyday engineering work |
-| [research-tools](plugins/research-tools/) | Researching technical topics and summarising findings with sources |
-| [architecture-review](plugins/architecture-review/) | Reviewing system design and architecture decisions |
-| [sdd-engineering](plugins/sdd-engineering/) | Spec-driven development, from specification to plan to implementation |
+| [sdd-engineering](plugins/sdd-engineering/) | Spec-driven development: agents that write the spec, plan it, build it and verify the result. Installs the other three |
+| [architecture-review](plugins/architecture-review/) | An agent that checks your changes against the architecture rules of your project |
+| [research-tools](plugins/research-tools/) | An agent that answers one concrete question about your code or the web, with evidence |
+| [engineering-paved-path](plugins/engineering-paved-path/) | Skills for React, Next.js, Fastify, architecture, testing and security |
 
-All four plugins are skeletons for now: they install, but have no components yet.
+A plugin installs the plugins it depends on:
+
+```mermaid
+flowchart TD
+  sdd[sdd-engineering] --> arch[architecture-review]
+  sdd --> research[research-tools]
+  sdd --> base[engineering-paved-path]
+  arch --> base
+```
+
+New here? Start with the example in [sdd-engineering](plugins/sdd-engineering/#example-from-an-idea-to-a-pull-request).
 
 ## Update
 
@@ -35,6 +45,7 @@ claude plugin update <plugin>@dev-digest
 - [Releases](docs/RELEASES.md)
 - [Security](docs/SECURITY.md)
 - [Cost baseline](docs/COST-BASELINE.md)
+- [Plugins specification](docs/PLUGINS-SPEC.md) (in Ukrainian)
 - [Site specification](docs/SITE-SPEC.md)
 
 ## License
