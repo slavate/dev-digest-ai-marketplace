@@ -54,6 +54,7 @@ You decide at two points: the spec and the plan. Between them and the pull reque
 | `plan-verifier` | Checks every item of the spec and the plan against the code | Nothing, it returns a verdict |
 | `/sdd-engineering:run-plan` | Runs the implementer, the reviews and the fixes | Reports in `.sdd/` |
 | `/sdd-engineering:workflow-retro` | Shows what a run cost and what to improve | One file in `docs/retro/ledger/` |
+| `/sdd-engineering:engineering-insights` | Keeps the lessons a project's code does not show. Claude also uses it by itself | Lines in `INSIGHTS.md`. Asks before it creates a file |
 
 ## Set up your project
 
@@ -79,6 +80,8 @@ The agents know nothing about your project, so tell them once. Add this section 
 | Specs | The folder for specs and plans |
 
 Without this section, `run-plan` works the values out from your project and asks you about the rest.
+
+If a module has no tests or typecheck, write `none` for that command. The agents do not guess one: they skip the check and say so. A criterion that only a test can prove then ends as `UNVERIFIED`, so the final verdict is `INCOMPLETE`, not `PASS`.
 
 ## Example: from an idea to a pull request
 
@@ -145,6 +148,7 @@ The implementer puts the ID in the name of the test (`AC-1: downloads a CSV file
 | `Spec Not Approved` | Read the spec and approve it through `spec-creator` |
 | "commit the plan first" | Commit the `.plan.md` file |
 | `BLOCKED` from the implementer | The plan misses something. Run `implementation-planner` again with the report |
+| "no way to run the checks" | No check command was found. Add it to the project profile, or write `none` |
 | The same findings twice in a row | Choose: fix by hand, plan again, or accept them |
 | An agent type is not found | A plugin it depends on is missing or disabled. Run `claude plugin install sdd-engineering@dev-digest` again |
 
@@ -155,6 +159,7 @@ The implementer puts the ID in the name of the test (`AC-1: downloads a CSV file
 - **Cost.** A run starts several agents and uses many tokens. `workflow-retro` shows how many. `spec-creator` uses Opus, the others use Sonnet.
 - **Files.** Reports go to `.sdd/`, which git ignores by itself. Delete the folder when you do not need them.
 - **Session transcripts.** `workflow-retro --deep` reads the transcripts of your Claude Code sessions in this project, on your machine. It needs Node.js 22 or later.
+- **Versions.** The minimum version of Claude Code is in [COMPATIBILITY.md](COMPATIBILITY.md).
 - The plugin has no hooks or MCP servers. `researcher` sends search queries to the web when a question needs it.
 
 Changes are in the [changelog](CHANGELOG.md).

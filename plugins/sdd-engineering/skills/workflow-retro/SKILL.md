@@ -44,7 +44,7 @@ In both modes, cost is at list prices: an API-equivalent figure, not the bill. W
 
 ## Step 2: Read
 - `docs/retro/ledger/*.md` (newest first): earlier lessons, and proposals still `open` or `accepted`. Did the accepted ones help this run?
-- The spec and plan headers if `SPEC-NN` was given (`specs/*` and its `<spec>.plan.md`), and the plan-verifier report. Its gaps are the hardest evidence of a miss.
+- The spec and plan headers if `SPEC-NN` was given (find the spec with `git grep -l 'Spec ID: SPEC-NN' -- '*.md'`; the plan is `<spec>.plan.md` next to it), and the plan-verifier report. Its gaps are the hardest evidence of a miss.
 - The agent or skill file, only for what you are about to propose changing: `.claude/agents/<name>.md` for a project agent, `${CLAUDE_PLUGIN_ROOT}/agents/<name>.md` for an agent of this plugin.
 
 ## Step 3: Analyse
@@ -106,5 +106,5 @@ No other report file.
 ## Earlier proposals   - <ledger file> P<n> — its effect this run (omit when none)
 ## Lessons        - YYYY-MM-DD — [scope] <what, concrete> — <path + symbol> — <what to do>
 ```
-- **Lessons** are durable, non-obvious lessons about agents, skills or modules. Tag each with its scope, e.g. `[implementer]`, `[server]`, `[client]`. Use the same filter as `engineering-insights`: it saves the next run 5+ minutes and is not already in an earlier ledger file. Nothing qualifies → write `None`.
+- **Lessons** are durable, non-obvious lessons about agents, skills or modules. Tag each with its scope, e.g. `[implementer]`, `[run-plan]`, `[<module>]`. Use the same filter as `engineering-insights`: it saves the next run 5+ minutes and is not already in an earlier ledger file. Nothing qualifies → write `None`.
 - The retro writes no `INSIGHTS.md` file (module or `.claude/agents/`). Module lessons from a retro go to its ledger file too.

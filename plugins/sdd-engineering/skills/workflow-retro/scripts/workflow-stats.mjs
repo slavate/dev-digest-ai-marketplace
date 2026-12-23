@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SKILL_DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN_DIR = join(SKILL_DIR, '..', '..');
+const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude');
 const TOK_KEYS = ['input', 'cache_write_5m', 'cache_write_1h', 'cache_read', 'output'];
 const zero = () => Object.fromEntries(TOK_KEYS.map((key) => [key, 0]));
 
@@ -109,7 +110,7 @@ export function packHit(reads, packText, root) {
 export function maxTurnsOf(type, root, pluginDir = PLUGIN_DIR) {
   const [name, plugin] = type.split(':').reverse();
   const cached = plugin ? join(pluginDir, '..', '..', plugin) : '';
-  const dirs = !plugin ? [join(root, '.claude'), join(homedir(), '.claude')] : [
+  const dirs = !plugin ? [join(root, '.claude'), CLAUDE_DIR] : [
     join(pluginDir, '..', plugin),
     ...(existsSync(cached) ? readdirSync(cached).map((v) => join(cached, v)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs) : []),
   ];
@@ -189,7 +190,7 @@ function render({ sessionId, actors }) {
 function main(argv) {
   const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
   const root = process.cwd();
-  const dir = join(homedir(), '.claude', 'projects', root.replace(/[^a-zA-Z0-9]/g, '-'));
+  const dir = join(CLAUDE_DIR, 'projects', root.replace(/[^a-zA-Z0-9]/g, '-'));
   if (!existsSync(dir)) throw new Error(`no transcripts at ${dir} — run from the repo root`);
   const sessionId = arg('--session') ?? readdirSync(dir).filter((f) => f.endsWith('.jsonl'))
     .sort((a, b) => statSync(join(dir, b)).mtimeMs - statSync(join(dir, a)).mtimeMs)[0]?.replace(/\.jsonl$/, '');

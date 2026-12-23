@@ -4,12 +4,12 @@ Every enabled plugin adds the names and descriptions of its skills, agents and c
 
 | Plugin | Version | Always-on tokens | Measured |
 | --- | --- | --- | --- |
-| engineering-paved-path | 1.0.0 | 1,408 | 2026-12-22 |
+| engineering-paved-path | 1.0.0 | 1,244 | 2026-12-22 |
 | research-tools | 1.0.0 | 111 | 2026-12-22 |
 | architecture-review | 1.0.0 | 167 | 2026-12-22 |
-| sdd-engineering | 1.0.0 | 1,011 | 2026-12-22 |
+| sdd-engineering | 1.0.0 | 1,174 | 2026-12-22 |
 
-The numbers are estimates from Claude Code 2.1.355, without dependencies. With them, `sdd-engineering` costs about 2,700 tokens and `architecture-review` about 1,600.
+The numbers are estimates from Claude Code 2.1.355, without dependencies. With them, `sdd-engineering` costs about 2,700 tokens and `architecture-review` about 1,400.
 
 ## Measure
 
