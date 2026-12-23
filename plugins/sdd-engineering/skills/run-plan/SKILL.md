@@ -47,7 +47,7 @@ The agents know nothing about this project except what you pass them. Write `DIR
 
 1. Copy the `## Project profile` section of the root `AGENTS.md` or `CLAUDE.md`, if there is one.
 2. Fill what is missing from `$ARGUMENTS`, the plan's **Verification** and **Constraints**, the package manifests and the CI config.
-3. Ask the user for anything you still cannot find, in one question. A check command is never a guess: if a module has no tests or typecheck, write "none".
+3. Ask the user for anything you still cannot find, in one question. A check command is never a guess: if the user confirms that a module has no tests or typecheck, write "none" for that command and warn that criteria only a test can prove will end as UNVERIFIED.
 4. If the project has no profile section, offer once, in the summary, to add this one to its `AGENTS.md` or `CLAUDE.md`.
 
 ## Step 1: Implement
@@ -93,7 +93,7 @@ Run the profile's **Full checks** for the touched modules yourself, once per tre
 { git rev-parse HEAD; git diff HEAD --binary; git ls-files -o --exclude-standard -z | xargs -0 git hash-object --; } | git hash-object --stdin
 ```
 
-Write `DIR/checks.md`: `Tree: <id>`, then per command its result (`PASS`, `FAIL exit n`, `SKIPPED <reason>`) and, for a failure, the relevant lines. Failing commands → Step 2 (Acceptance = the failing command). A failure caused by missing dependencies is not a fix: tell the user what to install.
+Write `DIR/checks.md`: `Tree: <id>`, then per command its result (`PASS`, `FAIL exit n`, `SKIPPED <reason>`) and, for a failure, the relevant lines. Failing commands → Step 2 (Acceptance = the failing command). A command that is "none" → `SKIPPED no command`, not a failure. A failure caused by missing dependencies is not a fix: tell the user what to install.
 
 ## Step 5: Plan verification (limit 2 iterations)
 
@@ -108,4 +108,4 @@ Print at most 25 lines, no re-rendered reports:
 
 - per step: verdict, iterations, report path;
 - set aside: non-blocking and pre-existing findings, UNVERIFIED rows (counts plus the report path), tests the implementer could not run;
-- next steps by hand: code and security review, commit, PR, set the spec `Status: implemented` after a verifier PASS, `/engineering-paved-path:engineering-insights` with the reports' "Insight candidates", `/sdd-engineering:workflow-retro`.
+- next steps by hand: code and security review, commit, PR, set the spec `Status: implemented` after a verifier PASS, `/sdd-engineering:engineering-insights` with the reports' "Insight candidates", `/sdd-engineering:workflow-retro`.

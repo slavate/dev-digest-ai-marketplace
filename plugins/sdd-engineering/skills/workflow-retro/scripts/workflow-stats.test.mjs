@@ -1,9 +1,11 @@
 // Run: node --test plugins/sdd-engineering/skills/workflow-retro/scripts/workflow-stats.test.mjs
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { costOf, duplicateReads, maxTurnsOf, packHit, parseTranscript } from './workflow-stats.mjs';
 
 const line = (o) => JSON.stringify(o);
@@ -86,4 +88,15 @@ test('maxTurnsOf finds project agents and plugin agents, in a checkout and in th
   assert.equal(maxTurnsOf('arch:reviewer', root, join(root, 'cache', 'sdd', '1.0.0')), 33);
   assert.equal(maxTurnsOf('arch:missing', root, join(root, 'plugins', 'sdd')), null);
   assert.equal(maxTurnsOf('gone:reviewer', root, join(root, 'plugins', 'sdd')), null);
+});
+
+test('finds the transcripts in CLAUDE_CONFIG_DIR', (t) => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'retro-')));
+  t.after(() => rmSync(root, { recursive: true }));
+  const dir = join(root, 'config', 'projects', root.replace(/[^a-zA-Z0-9]/g, '-'));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 's1.jsonl'), fixture);
+  const script = fileURLToPath(new URL('./workflow-stats.mjs', import.meta.url));
+  const env = { ...process.env, CLAUDE_CONFIG_DIR: join(root, 'config') };
+  assert.match(execFileSync(process.execPath, [script], { cwd: root, env, encoding: 'utf8' }), /main/);
 });

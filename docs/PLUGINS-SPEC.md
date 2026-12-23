@@ -9,20 +9,19 @@
   - React і Next.js: `react-best-practices`, `frontend-ui-architecture` (містить правила для Next.js App Router)
   - backend: `fastify-best-practices`, `onion-architecture`
   - тести й безпека: `react-testing-library`, `unit-testing`, `security`
-  - знання проєкту: `engineering-insights`
 - **research-tools**, без залежностей: read-only агент `researcher`.
 - **architecture-review**, залежить від бази: узагальнений агент `architecture-reviewer`. Агент підвантажує два архітектурні скіли з бази.
-- **sdd-engineering**, залежить від трьох інших: агенти `spec-creator`, `implementation-planner`, `implementer`, `plan-verifier`; скіли `run-plan`, `workflow-retro`; evals.
+- **sdd-engineering**, залежить від трьох інших: агенти `spec-creator`, `implementation-planner`, `implementer`, `plan-verifier`; скіли `run-plan`, `workflow-retro`, `engineering-insights`; evals; `COMPATIBILITY.md` з мінімальними версіями.
 
 ## Граф залежностей
 Стрілка веде від плагіна до того, від чого він залежить. Підпис пояснює, навіщо потрібна залежність.
 
 ```mermaid
 flowchart TD
-  sdd["<b>sdd-engineering</b><br/>агенти: spec-creator, implementation-planner,<br/>implementer, plan-verifier<br/>скіли: run-plan, workflow-retro"]
+  sdd["<b>sdd-engineering</b><br/>агенти: spec-creator, implementation-planner,<br/>implementer, plan-verifier<br/>скіли: run-plan, workflow-retro,<br/>engineering-insights"]
   arch["<b>architecture-review</b><br/>агент: architecture-reviewer"]
   research["<b>research-tools</b><br/>агент: researcher"]
-  base["<b>engineering-paved-path</b><br/>скіли: react-best-practices, frontend-ui-architecture,<br/>fastify-best-practices, onion-architecture,<br/>react-testing-library, unit-testing,<br/>security, engineering-insights"]
+  base["<b>engineering-paved-path</b><br/>скіли: react-best-practices, frontend-ui-architecture,<br/>fastify-best-practices, onion-architecture,<br/>react-testing-library, unit-testing, security"]
 
   sdd -->|"^1.0.0 · перевірка архітектури в run-plan"| arch
   sdd -->|"^1.0.0 · факти для spec і плану"| research

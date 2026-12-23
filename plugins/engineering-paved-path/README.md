@@ -24,7 +24,6 @@ claude plugin install engineering-paved-path@dev-digest
 | `react-testing-library` | Component and hook tests that follow what a user does |
 | `unit-testing` | Unit tests that do not depend on the clock, the network or a real model |
 | `security` | Checking code against the OWASP Top 10, with safe and unsafe examples |
-| `engineering-insights` | Reading and updating `INSIGHTS.md`: the lessons a project's code does not show |
 
 ## How to use
 
@@ -37,7 +36,6 @@ To call a skill yourself, use its full name:
 ```
 /engineering-paved-path:onion-architecture where should the CSV export live?
 /engineering-paved-path:security review the login route
-/engineering-paved-path:engineering-insights wrap up
 ```
 
 In an agent of your own, preload a skill with its full name:
@@ -58,7 +56,6 @@ The architecture skills describe a **reference layout**, such as `src/modules/<n
 ## Good to know
 
 - The skills assume TypeScript. The architecture skills use Fastify, Drizzle, Zod, Next.js and TanStack Query in their examples. The `security` examples use Express and MongoDB.
-- `engineering-insights` writes to `INSIGHTS.md` files in your project. It only adds lines, and it asks before it creates a file.
 - The plugin has no hooks or MCP servers and sends no data to external services.
 - Some skills are the work of other authors. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
