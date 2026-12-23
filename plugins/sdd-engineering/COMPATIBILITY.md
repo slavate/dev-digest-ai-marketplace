@@ -2,6 +2,8 @@
 
 **Claude Code 2.1.110 or later.** It is the first version that installs the dependencies declared in `plugin.json`, and this plugin does not work without them. The other features that the skills and agents use are older.
 
+The same minimum is in `engines` in `plugin.json`. Claude Code reads that field from version 2.1.323, so an older version does not warn you.
+
 Some actions need more:
 
 | Action | Needs |
@@ -21,4 +23,4 @@ The versions come from the [Claude Code changelog](https://github.com/anthropics
 | `research-tools` | `^1.0.0` |
 | `architecture-review` | `^1.0.0` |
 
-If you use a newer Claude Code feature in this plugin, add it here and raise the minimum version.
+If you use a newer Claude Code feature in this plugin, add it here and raise the minimum version, also in `plugin.json`.
