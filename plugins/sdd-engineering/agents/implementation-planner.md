@@ -71,6 +71,7 @@ Do not read past turn 10 for this check. If any point is missing, ambiguous or c
 - **Execution mode.** `multi-agent`: `/sdd-engineering:run-plan` gives each task group to its own `implementer`. `single-agent`: one `implementer` run does all tasks. If the message does not state the mode, recommend one with the reason: single-agent for a few tasks in one module; multi-agent for several modules, a migration or a contract change.
 - **Task groups (multi-agent).** Split the tasks into groups of at most ~6, one implementer run each, cut along module or layer. A run's cost grows with its length, so two short runs are cheaper than one long one. Groups whose **Files** do not overlap and do not depend on each other may run in parallel; mark them.
 - Cite only paths and symbols you actually read.
+- Write every path relative to the repo root, also when the message gave an absolute one. The plan is committed, so it must work in every checkout.
 - **Turn budget.** Stop reading by turn 20 of 30 and write the plan. Anything still unverified goes under **Open questions** with a default. A run that hits the turn cap without a plan wastes all of its reading, which is worse than a plan with open questions.
 - Reply in the language of the request. Keep code, paths, identifiers and commands unchanged.
 
@@ -109,7 +110,7 @@ Otherwise:
 ```
 # Development Plan: <title>
 
-**Spec:** `<path>` (SPEC-NN, <status>) | none
+**Spec:** `<path from the repo root>` (SPEC-NN, <status>) | none
 **Goal:** <1–2 sentences>
 **Out of scope:** <bullets, or "none">
 
