@@ -2,6 +2,10 @@
 
 Versions follow the rules in [Releases](https://github.com/slavate/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md).
 
+## 1.0.4 (2026-12-24)
+
+- The evals of `spec-creator` and `plan-verifier` use patterns instead of an LLM judge, which rejected correct reports. The agents did not change.
+
 ## 1.0.3 (2026-12-24)
 
 - `plan-verifier` writes one row per claim: a planned test is judged in the row of its criterion, so reports are shorter.

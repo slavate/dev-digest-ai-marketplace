@@ -1,6 +1,6 @@
 {
   "name": "sdd-engineering",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Spec-driven development: agents that write the spec, plan it, implement it and verify the result, and skills that run and review the process",
   "author": {
     "name": "slavate",

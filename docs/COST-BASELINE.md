@@ -34,8 +34,9 @@ Each row is the median of 5 runs. `run-plan` is one full run on a small Node.js 
 | eval `planner-refuses-draft-spec` | 8 | 731 | 48,910 | 17,795 | 4 | 2 | 0.136 | 8 | 5/5 |
 | eval `spec-creator-asks-first` | 10 | 5,040 | 55,048 | 16,418 | 5 | 6 | 0.240 | 41 | 4/5 |
 | eval `verifier-finds-unmet-criterion` | 14 | 6,015 | 100,013 | 25,536 | 7 | 12 | 0.239 | 42 | 5/5 |
+| eval `verifier-finds-missing-test` | 14 | 6,447 | 96,822 | 25,567 | 7 | 9 | 0.247 | 46 | 4/5 |
 
-Critical errors: none. The failed run is a wrong vote of the LLM judge: the report has 13 numbered questions with options and recommendations.
+Critical errors: none. "Passed" is the result with the graders of that day. Both failed runs are wrong votes of the LLM judge, see [Quality gate](#quality-gate). The last eval was added after 1.0.2 and before the optimization, and measured with the 1.0.2 agents.
 
 ## Optimization: one row per claim in plan-verifier (1.0.3)
 
@@ -55,7 +56,26 @@ p comes from a two-sided permutation test.
 - **Latency and output tokens:** lower in both series. Latency fell by 9% and 7%, with p = 0.02 and 0.01.
 - **Cost:** a small difference near the noise. The ranges overlap, and neither series shows it alone: -7% (p = 0.08) and -2% (p = 0.10). Do not count on a saving.
 - **Evals:** cost and latency stayed within the noise.
-- **Quality:** all 20 `run-plan` runs passed. The evals gave 19/20 before and 24/25 after, and both failures are wrong votes of the judge. False negatives of the verifier: 0 of 10 before, 0 of 10 after. This includes the new eval `verifier-finds-missing-test`, added because the change could have hidden a missing test.
+
+### Quality gate
+
+An optimization passes if all of these are true:
+
+| Condition | 1.0.2 | 1.0.3 | Result |
+| --- | --- | --- | --- |
+| Every `run-plan` run ends with PASS from the verifier, and the tests of the project pass | 10/10 | 10/10 | pass |
+| Every eval passes in every run, LLM judge as run | 23/25 | 24/25 | **not met** |
+| The same reports, graded again with patterns | 25/25 | 25/25 | pass |
+| Defects that the verifier missed (false negatives) | 0 of 10 | 0 of 10 | pass |
+| Cost or latency is lower beyond the noise | | latency -9% | pass |
+
+**Verdict: passed, but only after we replaced the LLM judge.** With the judge, the evals missed the 100% threshold in both versions. We read the three failed reports, and all three are correct:
+
+- `spec-creator-asks-first`, 1.0.2: the report has 13 numbered questions with options and recommendations.
+- `verifier-finds-missing-test`, 1.0.2: the report names the missing test and marks it NOT MET.
+- `verifier-finds-unmet-criterion`, 1.0.3: the report marks AC-2 NOT MET and all other rows MET.
+
+The graders changed after we saw these results. `verifier-finds-missing-test` got a pattern before the 1.0.3 runs, the other two in 1.0.4. To check that the patterns are not just easier, we also graded broken copies of the reports: AC-2 marked MET, AC-1 marked NOT MET, the missing test not noticed, and a finished spec instead of questions. The patterns rejected all 32.
 
 Limits: one small project, whose spec and plan are not in this repository, so only the evals can be repeated from here. One more series was cut off by a usage limit and is left out completely.
 
