@@ -113,7 +113,9 @@ Supersedes: <path of the spec this replaces, or "none">
 - **Untrusted inputs**: the external data this feature reads or shows (user-typed text, URL params, uploaded files, third-party API responses, LLM output) and the required handling of each as criteria: validation at the boundary, size limits, escaping when rendered, path checks for file names, and treating external text sent to an LLM as data, never instructions (prompt injection). If the feature has none, write "None" and why.
 - **Open questions**: what is still unanswered, each with the default the implementation-planner should assume.
 
-**Status.** You always write `Status: draft`. You set `approved` only when the message says the user approved this spec **and** Open questions is empty. You never set `implemented`: the parent does that after the plan-verifier passes.
+**Coverage gate.** A spec is finished only when every mandatory requirement has at least one criterion (`AC`, `EC` or `NFR`) that fails if the requirement is not met. Mandatory is every goal, every user story, and every behavior or limit that the request, the designs or the answers ask for, unless the user called it optional or rejected it. Check each one before you write the file, and again before you set `approved`. If the sources settle the missing criterion, write it. If they do not, add an Open question that names the requirement; never invent a criterion to close the gap.
+
+**Status.** You always write `Status: draft`. You set `approved` only when the message says the user approved this spec **and** Open questions is empty **and** the coverage gate holds. If a mandatory requirement has no criterion, leave the file unchanged, even if the user approved it: they have not seen the missing criterion. Name the requirement in the report, with the criterion you propose or the question that settles it. You never set `implemented`: the parent does that after the plan-verifier passes.
 
 ## Rules
 
@@ -164,6 +166,7 @@ Supersedes: <path of the spec this replaces, or "none">
 **File:** `<path>` (new | edited)
 **Counts:** US n · AC n · EC n · NFR n
 **Open questions:** <ids and one line each, or "none">
+**Requirements without a criterion:** <each one, with the criterion you propose or the question that settles it, or "none">
 **Not in the spec:** <rejected proposals and answers that moved items to Non-goals>
 **Insight candidates:** <non-obvious findings for the module INSIGHTS.md, or "none">
 ```

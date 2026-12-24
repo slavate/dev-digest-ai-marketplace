@@ -2,6 +2,12 @@
 
 Versions follow the rules in [Releases](https://github.com/slavate/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md).
 
+## 1.1.0 (2026-12-24)
+
+- `spec-creator` does not finish a spec until every mandatory requirement has an acceptance criterion. If one is missing, the spec stays a draft, even after you approve it, and the report names the requirement.
+- The spec template did not change, and approved specs stay valid.
+- Added two evals: a spec with a missing criterion stays a draft, and a complete spec is approved.
+
 ## 1.0.4 (2026-12-24)
 
 - The evals of `spec-creator` and `plan-verifier` use patterns instead of an LLM judge, which rejected correct reports. The agents did not change.

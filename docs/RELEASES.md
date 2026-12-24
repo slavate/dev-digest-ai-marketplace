@@ -11,7 +11,7 @@ The site shows the title of the pull request that raises a version under "What's
 | Change | Raise |
 | --- | --- |
 | A skill, agent or option is removed or renamed | major |
-| A new skill, agent, hook or MCP server | minor |
+| A new skill, agent, hook or MCP server, or a new backward-compatible rule in an existing one | minor |
 | A fix or a text change | patch |
 
 While a plugin is at `0.x`, a breaking change raises the minor version.

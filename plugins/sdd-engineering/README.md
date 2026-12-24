@@ -146,6 +146,7 @@ The implementer puts the ID in the name of the test (`AC-1: downloads a CSV file
 | Message | What to do |
 | --- | --- |
 | `Spec Not Approved` | Read the spec and approve it through `spec-creator` |
+| `Requirements without a criterion` from `spec-creator` | The spec stays a draft. Answer the question or accept the proposed criterion, run `spec-creator` again with `## Answers`, then approve the spec |
 | "commit the plan first" | Commit the `.plan.md` file |
 | `BLOCKED` from the implementer | The plan misses something. Run `implementation-planner` again with the report |
 | "no way to run the checks" | No check command was found. Add it to the project profile, or write `none` |
