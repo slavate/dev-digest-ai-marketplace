@@ -2,6 +2,11 @@
 
 Versions follow the rules in [Releases](https://github.com/slavate/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md).
 
+## 1.0.3 (2026-12-24)
+
+- `plan-verifier` writes one row per claim: a planned test is judged in the row of its criterion, so reports are shorter.
+- Added an eval that checks that `plan-verifier` finds a missing test.
+
 ## 1.0.2 (2026-12-24)
 
 - `run-plan` and `plan-verifier` compute the tree id with commands that Claude Code can check, so they no longer cause a permission prompt or a refusal.

@@ -47,7 +47,7 @@ A plugin does not load without its dependencies. Add `--plugin-dir` for each of 
 
 ## Run the evals
 
-`sdd-engineering` has one eval for each agent. They start real agents and use your tokens, so CI does not run them. Run them from the root of the repository after you change an agent:
+`sdd-engineering` has at least one eval for each agent. They start real agents and use your tokens, so CI does not run them. Run them from the root of the repository after you change an agent:
 
 ```shell
 claude plugin eval . --eval-dir plugins/sdd-engineering/evals --scaffold --allow-tools Bash Write Edit --ablation none --no-publish
