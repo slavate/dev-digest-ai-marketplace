@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-stable",
+  "description": "Stable channel of dev-digest: every plugin is pinned to its 1.0.0 release",
+  "owner": {
+    "name": "slavate",
+    "url": "https://github.com/slavate"
+  },
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "category": "engineering",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/slavate/dev-digest-ai-marketplace.git",
+        "path": "plugins/engineering-paved-path",
+        "ref": "engineering-paved-path--v1.0.0",
+        "sha": "f04cdaab2958fb89583250e2f967f04022ebdb13"
+      }
+    },
+    {
+      "name": "research-tools",
+      "category": "research",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/slavate/dev-digest-ai-marketplace.git",
+        "path": "plugins/research-tools",
+        "ref": "research-tools--v1.0.0",
+        "sha": "63f1583e0a8b5ecb17a20a1f8c22bf9ff80c9f9b"
+      }
+    },
+    {
+      "name": "architecture-review",
+      "category": "architecture",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/slavate/dev-digest-ai-marketplace.git",
+        "path": "plugins/architecture-review",
+        "ref": "architecture-review--v1.0.0",
+        "sha": "63f1583e0a8b5ecb17a20a1f8c22bf9ff80c9f9b"
+      }
+    },
+    {
+      "name": "sdd-engineering",
+      "category": "engineering",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/slavate/dev-digest-ai-marketplace.git",
+        "path": "plugins/sdd-engineering",
+        "ref": "sdd-engineering--v1.0.0",
+        "sha": "f04cdaab2958fb89583250e2f967f04022ebdb13"
+      }
+    }
+  ]
+}

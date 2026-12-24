@@ -61,4 +61,5 @@ jobs:
       - name: Validate the marketplace and every plugin
         run: |
           claude plugin validate --strict .
+          claude plugin validate --strict channels/stable
           for dir in plugins/*/; do claude plugin validate --strict "$dir"; done
