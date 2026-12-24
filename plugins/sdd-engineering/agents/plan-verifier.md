@@ -65,13 +65,15 @@ Pick one method per row and name it in the matrix:
 - Find the test of a criterion by its id: `grep -rn "AC-3" <test folders>`. Read its assertions before you count it.
 - A test that skipped itself (`describe.skip`, a missing database or Docker) is not a pass. Those rows are UNVERIFIED.
 - Run `git status --short` before and after the tests. Report any difference.
-- **Reuse stored checks before running any.** If the message names a `Checks:` file, read it. It starts with a tree id. Compute the current one from the repo root:
+- **Reuse stored checks before running any.** If the message names a `Checks:` file, read it. It starts with a tree id: three hashes (commit, changes, new files). Compute the current ones from the repo root, with the commands as written:
 
   ```sh
-  { git rev-parse HEAD; git diff HEAD --binary; git ls-files -o --exclude-standard -z | xargs -0 git hash-object --; } | git hash-object --stdin
+  git rev-parse HEAD
+  git diff HEAD --binary | git hash-object --stdin
+  git ls-files -o --exclude-standard -z | xargs -0 git hash-object -- | git hash-object --stdin
   ```
 
-  Equal → cite the stored results in "Checks run" as `stored @ <first 8 chars>` and do not re-run them. Different, or no file → run the profile's checks for the touched modules once. Report a skipped check as SKIPPED with its reason, never as PASS.
+  All three equal → cite the stored results in "Checks run" as `stored @ <first 8 chars of the commit>` and do not re-run them. Any different, or no file → run the profile's checks for the touched modules once. Report a skipped check as SKIPPED with its reason, never as PASS.
 - Beyond that, run only a targeted test file for a row that needs it. Never update snapshots, never run a check that needs a whole running stack.
 - A check you ran that fails makes the overall verdict FAIL, even if no row points at it.
 

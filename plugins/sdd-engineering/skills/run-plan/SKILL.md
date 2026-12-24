@@ -87,13 +87,15 @@ architecture-reviewer with `Base: <sha>`, `Profile: <path>`; from iteration 2 ad
 
 ## Step 4: Full checks (limit 2 iterations)
 
-Run the profile's **Full checks** for the touched modules yourself, once per tree state, each as `set -o pipefail; <command> 2>&1 | tail -40; echo "exit $?"` (without `pipefail` you would read the exit code of `tail`). Get the tree id from the repo root right after the last check:
+Run the profile's **Full checks** for the touched modules yourself, once per tree state, each as `set -o pipefail; <command> 2>&1 | tail -40; echo "exit $?"` (without `pipefail` you would read the exit code of `tail`). Get the tree id, three hashes (commit, changes, new files), from the repo root right after the last check. Run the commands as written: a `{ …; }` group around them makes Claude Code ask for permission:
 
 ```sh
-{ git rev-parse HEAD; git diff HEAD --binary; git ls-files -o --exclude-standard -z | xargs -0 git hash-object --; } | git hash-object --stdin
+git rev-parse HEAD
+git diff HEAD --binary | git hash-object --stdin
+git ls-files -o --exclude-standard -z | xargs -0 git hash-object -- | git hash-object --stdin
 ```
 
-Write `DIR/checks.md`: `Tree: <id>`, then per command its result (`PASS`, `FAIL exit n`, `SKIPPED <reason>`) and, for a failure, the relevant lines. Failing commands → Step 2 (Acceptance = the failing command). A command that is "none" → `SKIPPED no command`, not a failure. A failure caused by missing dependencies is not a fix: tell the user what to install.
+Write `DIR/checks.md`: `Tree: <the three hashes, in order>`, then per command its result (`PASS`, `FAIL exit n`, `SKIPPED <reason>`) and, for a failure, the relevant lines. Failing commands → Step 2 (Acceptance = the failing command). A command that is "none" → `SKIPPED no command`, not a failure. A failure caused by missing dependencies is not a fix: tell the user what to install.
 
 ## Step 5: Plan verification (limit 2 iterations)
 

@@ -2,6 +2,11 @@
 
 Versions follow the rules in [Releases](https://github.com/slavate/dev-digest-ai-marketplace/blob/main/docs/RELEASES.md).
 
+## 1.0.2 (2026-12-24)
+
+- `run-plan` and `plan-verifier` compute the tree id with commands that Claude Code can check, so they no longer cause a permission prompt or a refusal.
+- `implementation-planner` writes paths relative to the repo root, so a committed plan works in every checkout.
+
 ## 1.0.1 (2026-12-23)
 
 - `plugin.json` states the minimum version of Claude Code, 2.1.110, and the site shows it on the page of the plugin.
