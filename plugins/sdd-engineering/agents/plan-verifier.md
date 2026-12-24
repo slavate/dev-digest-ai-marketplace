@@ -43,9 +43,10 @@ Turn the plan into atomic, checkable claims. Each gets an ID, a source `path:lin
 
 | Section | Becomes |
 |---|---|
-| Tasks `T<n>` | each Files entry, each listed test and each Acceptance check is an item. `Covers: AC-n` is not a second copy of AC-n: the task item is "the check passes" |
+| Tasks `T<n>` | each Files entry and each Acceptance check is an item. `Covers: AC-n` is not a second copy of AC-n: the task item is "the check passes" |
+| Tests listed in a task | a test named after a criterion (`AC-n: …`) gets no row of its own: judge it in the row of that criterion. If the test does not exist, that row is NOT MET, and if its assertions do not cover the criterion, PARTIAL, even when the code is right. A test without a criterion id is an item |
 | Spec coverage | no items, but use it: the "Proven by" test is the first evidence to look at for that AC. It counts only if its assertions cover the criterion; otherwise find other evidence |
-| Out of scope | negative items: "must NOT exist" |
+| Out of scope | negative items: "must NOT exist". One that repeats a Non-goal of the spec gets no second row |
 | Constraints, For reviewers, Open questions, Recommendations, Execution mode | no items |
 
 **A spec or plan in another format:** one item per decision, contract line, numbered change, named test, acceptance checkbox and extra requirement; "out of scope" bullets are negative items. Descriptive sections (goal, background, risks, notes) produce no items. List what you left out under "Excluded from matrix" with the reason.
